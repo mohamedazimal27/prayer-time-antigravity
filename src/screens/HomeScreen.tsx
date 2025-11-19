@@ -175,6 +175,12 @@ export const HomeScreen: React.FC = () => {
                             onToggleNotification={(v) => handleToggleNotification('Asr', v)}
                         />
                         <PrayerRow
+                            name="Sunset"
+                            time={prayerTimes.sunset}
+                            isNext={false}
+                            showToggle={false}
+                        />
+                        <PrayerRow
                             name="Maghrib"
                             time={prayerTimes.maghrib}
                             isNext={nextPrayer === Prayer.Maghrib}
