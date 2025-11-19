@@ -14,11 +14,13 @@
     },
     "ios": {
       "supportsTablet": true,
+      "bundleIdentifier": "com.mohamedazimal.prayertime",
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "This app needs access to your location to calculate accurate prayer times based on your position."
       }
     },
     "android": {
+      "package": "com.mohamedazimal.prayertime",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
