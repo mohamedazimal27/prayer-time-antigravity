@@ -31,9 +31,9 @@ export const PrayerRow: React.FC<PrayerRowProps> = ({
 
             {showToggle && onToggleNotification && (
                 <Switch
-                    trackColor={{ false: "#767577", true: COLORS.secondary }}
-                    thumbColor={notificationEnabled ? "#f4f3f4" : "#f4f3f4"}
-                    ios_backgroundColor="#3e3e3e"
+                    trackColor={{ false: "#E2E8F0", true: COLORS.secondary }}
+                    thumbColor={notificationEnabled ? COLORS.surface : "#A0AEC0"}
+                    ios_backgroundColor="#E2E8F0"
                     onValueChange={onToggleNotification}
                     value={notificationEnabled}
                 />
@@ -47,29 +47,34 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        paddingVertical: 16,
-        paddingHorizontal: 20,
+        paddingVertical: 18,
+        paddingHorizontal: 24,
         backgroundColor: COLORS.surface,
-        borderRadius: 12,
-        marginBottom: 12,
+        borderRadius: 16,
+        marginBottom: 14,
         ...SHADOWS.small,
+        borderWidth: 1,
+        borderColor: 'rgba(0,0,0,0.03)',
     },
     activeContainer: {
         backgroundColor: COLORS.primary,
         transform: [{ scale: 1.02 }],
         ...SHADOWS.medium,
+        borderColor: COLORS.primary,
     },
     info: {
         flexDirection: 'column',
     },
     name: {
-        fontSize: 16,
+        fontSize: 15,
         fontFamily: FONTS.medium,
-        color: COLORS.text,
-        marginBottom: 4,
+        color: COLORS.textLight,
+        marginBottom: 2,
+        textTransform: 'uppercase',
+        letterSpacing: 0.5,
     },
     time: {
-        fontSize: 24,
+        fontSize: 26,
         fontFamily: FONTS.bold,
         color: COLORS.text,
     },

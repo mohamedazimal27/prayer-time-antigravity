@@ -127,76 +127,85 @@ export const HomeScreen: React.FC = () => {
     }
 
     return (
-        <SafeAreaView style={styles.container}>
-            <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
-            <View style={styles.header}>
-                <View>
-                    <Text style={styles.date}>{format(currentTime, 'EEEE, d MMMM yyyy')}</Text>
-                    <View style={styles.locationContainer}>
-                        <Ionicons name="location-sharp" size={16} color={COLORS.primary} />
-                        <Text style={styles.location}>
-                            {location?.city ? `${location.city}, ${location.countryCode}` : location?.countryCode || "Unknown Location"}
-                        </Text>
+        <View style={styles.mainContainer}>
+            <StatusBar barStyle="light-content" backgroundColor={COLORS.primary} />
+
+            {/* Header Background Block */}
+            <View style={styles.headerBackground}>
+                <SafeAreaView>
+                    <View style={styles.headerContent}>
+                        <View>
+                            <Text style={styles.date}>{format(currentTime, 'EEEE, d MMMM')}</Text>
+                            <Text style={styles.year}>{format(currentTime, 'yyyy')}</Text>
+                            <View style={styles.locationContainer}>
+                                <Ionicons name="location-sharp" size={16} color={COLORS.secondary} />
+                                <Text style={styles.location}>
+                                    {location?.city ? `${location.city}, ${location.countryCode}` : location?.countryCode || "Locating..."}
+                                </Text>
+                            </View>
+                        </View>
+                        <TouchableOpacity onPress={() => setSettingsVisible(true)} style={styles.settingsButton}>
+                            <Ionicons name="settings-outline" size={24} color={COLORS.surface} />
+                        </TouchableOpacity>
                     </View>
-                </View>
-                <TouchableOpacity onPress={() => setSettingsVisible(true)} style={styles.settingsButton}>
-                    <Ionicons name="settings-outline" size={24} color={COLORS.primary} />
-                </TouchableOpacity>
+                </SafeAreaView>
             </View>
 
-            <ScrollView contentContainerStyle={styles.content}>
-                {prayerTimes && (
-                    <>
-                        <PrayerRow
-                            name="Fajr"
-                            time={prayerTimes.fajr}
-                            isNext={nextPrayer === Prayer.Fajr}
-                            notificationEnabled={notificationPreferences.Fajr}
-                            onToggleNotification={(v) => handleToggleNotification('Fajr', v)}
-                        />
-                        <PrayerRow
-                            name="Sunrise"
-                            time={prayerTimes.sunrise}
-                            isNext={nextPrayer === Prayer.Sunrise}
-                            showToggle={false}
-                        />
-                        <PrayerRow
-                            name="Dhuhr"
-                            time={prayerTimes.dhuhr}
-                            isNext={nextPrayer === Prayer.Dhuhr}
-                            notificationEnabled={notificationPreferences.Dhuhr}
-                            onToggleNotification={(v) => handleToggleNotification('Dhuhr', v)}
-                        />
-                        <PrayerRow
-                            name="Asr"
-                            time={prayerTimes.asr}
-                            isNext={nextPrayer === Prayer.Asr}
-                            notificationEnabled={notificationPreferences.Asr}
-                            onToggleNotification={(v) => handleToggleNotification('Asr', v)}
-                        />
-                        <PrayerRow
-                            name="Sunset"
-                            time={prayerTimes.sunset}
-                            isNext={false}
-                            showToggle={false}
-                        />
-                        <PrayerRow
-                            name="Maghrib"
-                            time={prayerTimes.maghrib}
-                            isNext={nextPrayer === Prayer.Maghrib}
-                            notificationEnabled={notificationPreferences.Maghrib}
-                            onToggleNotification={(v) => handleToggleNotification('Maghrib', v)}
-                        />
-                        <PrayerRow
-                            name="Isha"
-                            time={prayerTimes.isha}
-                            isNext={nextPrayer === Prayer.Isha}
-                            notificationEnabled={notificationPreferences.Isha}
-                            onToggleNotification={(v) => handleToggleNotification('Isha', v)}
-                        />
-                    </>
-                )}
-            </ScrollView>
+            <SafeAreaView style={styles.contentContainer}>
+                <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+                    {prayerTimes && (
+                        <View style={styles.cardsContainer}>
+                            <PrayerRow
+                                name="Fajr"
+                                time={prayerTimes.fajr}
+                                isNext={nextPrayer === Prayer.Fajr}
+                                notificationEnabled={notificationPreferences.Fajr}
+                                onToggleNotification={(v) => handleToggleNotification('Fajr', v)}
+                            />
+                            <PrayerRow
+                                name="Sunrise"
+                                time={prayerTimes.sunrise}
+                                isNext={nextPrayer === Prayer.Sunrise}
+                                showToggle={false}
+                            />
+                            <PrayerRow
+                                name="Dhuhr"
+                                time={prayerTimes.dhuhr}
+                                isNext={nextPrayer === Prayer.Dhuhr}
+                                notificationEnabled={notificationPreferences.Dhuhr}
+                                onToggleNotification={(v) => handleToggleNotification('Dhuhr', v)}
+                            />
+                            <PrayerRow
+                                name="Asr"
+                                time={prayerTimes.asr}
+                                isNext={nextPrayer === Prayer.Asr}
+                                notificationEnabled={notificationPreferences.Asr}
+                                onToggleNotification={(v) => handleToggleNotification('Asr', v)}
+                            />
+                            <PrayerRow
+                                name="Sunset"
+                                time={prayerTimes.sunset}
+                                isNext={false}
+                                showToggle={false}
+                            />
+                            <PrayerRow
+                                name="Maghrib"
+                                time={prayerTimes.maghrib}
+                                isNext={nextPrayer === Prayer.Maghrib}
+                                notificationEnabled={notificationPreferences.Maghrib}
+                                onToggleNotification={(v) => handleToggleNotification('Maghrib', v)}
+                            />
+                            <PrayerRow
+                                name="Isha"
+                                time={prayerTimes.isha}
+                                isNext={nextPrayer === Prayer.Isha}
+                                notificationEnabled={notificationPreferences.Isha}
+                                onToggleNotification={(v) => handleToggleNotification('Isha', v)}
+                            />
+                        </View>
+                    )}
+                </ScrollView>
+            </SafeAreaView>
 
             <SettingsModal
                 visible={settingsVisible}
@@ -206,12 +215,12 @@ export const HomeScreen: React.FC = () => {
                 currentMadhab={settings.madhab}
                 onMadhabChange={(m) => handleSettingsChange(settings.calculationMethod, m)}
             />
-        </SafeAreaView>
+        </View>
     );
 };
 
 const styles = StyleSheet.create({
-    container: {
+    mainContainer: {
         flex: 1,
         backgroundColor: COLORS.background,
     },
@@ -226,38 +235,62 @@ const styles = StyleSheet.create({
         color: COLORS.text,
         fontFamily: FONTS.medium,
     },
-    header: {
+    headerBackground: {
+        backgroundColor: COLORS.primary,
+        paddingBottom: 40,
+        borderBottomLeftRadius: 30,
+        borderBottomRightRadius: 30,
+        ...SHADOWS.medium,
+    },
+    headerContent: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        alignItems: 'center',
-        paddingHorizontal: 20,
-        paddingVertical: 20,
-        backgroundColor: COLORS.background,
+        alignItems: 'flex-start',
+        paddingHorizontal: 24,
+        paddingTop: 20,
+        paddingBottom: 10,
     },
     date: {
-        fontSize: 18,
+        fontSize: 28,
         fontFamily: FONTS.bold,
-        color: COLORS.text,
+        color: COLORS.surface,
+        marginBottom: 4,
+    },
+    year: {
+        fontSize: 18,
+        fontFamily: FONTS.medium,
+        color: 'rgba(255,255,255,0.8)',
+        marginBottom: 8,
     },
     locationContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        marginTop: 4,
+        backgroundColor: 'rgba(255,255,255,0.15)',
+        paddingVertical: 6,
+        paddingHorizontal: 12,
+        borderRadius: 20,
+        alignSelf: 'flex-start',
     },
     location: {
         fontSize: 14,
         fontFamily: FONTS.medium,
-        color: COLORS.textLight,
-        marginLeft: 4,
+        color: COLORS.surface,
+        marginLeft: 6,
     },
     settingsButton: {
-        padding: 8,
-        backgroundColor: COLORS.surface,
-        borderRadius: 8,
-        ...SHADOWS.small,
+        padding: 10,
+        backgroundColor: 'rgba(255,255,255,0.15)',
+        borderRadius: 12,
     },
-    content: {
-        padding: 20,
-        paddingBottom: 40,
+    contentContainer: {
+        flex: 1,
+        marginTop: -30, // Overlap with header
+    },
+    scrollContent: {
+        paddingHorizontal: 20,
+        paddingBottom: 20,
+    },
+    cardsContainer: {
+        // Container for cards
     },
 });
